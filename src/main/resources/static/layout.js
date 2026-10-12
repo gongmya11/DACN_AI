@@ -72,17 +72,17 @@ document.body.insertAdjacentHTML('beforeend', '<div id="toast-container"></div>'
 const layoutStyle = `
     <style>
         .footer {
-            background: #111;
-            color: #fff;
+            background: #ffffff;
+            color: #334155;
             margin-top: 80px;
-            border-top: 1px solid #222;
-            font-family: Arial, sans-serif;
+            border-top: 1px solid #e2e8f0;
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
         .footer-container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 45px 30px;
+            padding: 50px 30px;
             display: grid;
             grid-template-columns: 2fr 1fr 1fr 1.4fr;
             gap: 35px;
@@ -92,19 +92,21 @@ const layoutStyle = `
             color: var(--primary, #ff416c);
             font-size: 26px;
             margin-bottom: 15px;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
+            font-weight: 800;
         }
 
         .footer-col h3 {
-            color: #fff;
-            font-size: 17px;
+            color: #0f172a;
+            font-size: 16px;
             margin-bottom: 16px;
             border-left: 4px solid var(--primary, #ff416c);
             padding-left: 10px;
+            font-weight: 700;
         }
 
         .footer-col p {
-            color: #b5b5b5;
+            color: #64748b;
             line-height: 1.7;
             font-size: 14px;
             margin: 8px 0;
@@ -112,7 +114,7 @@ const layoutStyle = `
 
         .footer-col a {
             display: block;
-            color: #b5b5b5;
+            color: #64748b;
             text-decoration: none;
             margin-bottom: 10px;
             font-size: 14px;
@@ -131,30 +133,32 @@ const layoutStyle = `
         }
 
         .footer-socials span {
-            width: 34px;
-            height: 34px;
-            background: #1d1d1d;
-            border: 1px solid #333;
+            width: 36px;
+            height: 36px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             transition: 0.2s;
+            color: #334155;
         }
 
         .footer-socials span:hover {
             background: var(--primary, #ff416c);
             border-color: var(--primary, #ff416c);
+            color: #ffffff;
         }
 
         .footer-bottom {
             text-align: center;
             padding: 18px 10px;
-            color: #aaa;
-            background: #0b0b0b;
+            color: #64748b;
+            background: #f8fafc;
             font-size: 13px;
-            border-top: 1px solid #222;
+            border-top: 1px solid #e2e8f0;
         }
 
         @media (max-width: 900px) {

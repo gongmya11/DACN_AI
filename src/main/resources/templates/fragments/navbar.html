@@ -1,37 +1,28 @@
 <nav th:fragment="navbar" class="gear-navbar" xmlns:th="http://www.thymeleaf.org">
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap');
+
         :root {
             --primary: #ff416c;
-            --dark-bg: #0d0f14;
-            --text-muted: #9ca3af;
+            --primary-hover: #e0325b;
+            --dark-bg: #f8fafc;
+            --text-muted: #64748b;
         }
 
         .gear-navbar {
-            height: 96px;
-            background:
-                radial-gradient(circle at top left, rgba(255, 65, 108, 0.16), transparent 30%),
-                radial-gradient(circle at top right, rgba(42, 115, 255, 0.14), transparent 34%),
-                linear-gradient(135deg, #070707 0%, #111 45%, #050505 100%);
-            border-bottom: 1px solid #222;
-            color: #fff;
+            height: 78px;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            color: #0f172a;
             display: flex;
             align-items: center;
-            padding: 0 64px;
+            padding: 0 48px;
             position: sticky;
             top: 0;
             z-index: 1000;
-            font-family: Arial, sans-serif;
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             overflow: visible;
-        }
-
-        .gear-navbar::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image: radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px);
-            background-size: 38px 38px;
-            opacity: 0.13;
-            pointer-events: none;
         }
 
         .gear-header-brand,
@@ -42,30 +33,31 @@
         }
 
         .gear-header-brand {
-            min-width: 265px;
+            min-width: 250px;
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             cursor: pointer;
         }
 
         .gear-logo-icon {
-            width: 56px;
-            height: 56px;
-            border: 2px solid #fff;
+            width: 48px;
+            height: 48px;
+            border: 2px solid #ff416c;
+            background: #fff1f2;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #fff;
-            font-size: 28px;
+            color: #ff416c;
+            font-size: 24px;
         }
 
         .gear-logo-text {
-            color: #fff;
-            font-size: 28px;
+            color: #0f172a;
+            font-size: 26px;
             font-weight: 800;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
             white-space: nowrap;
         }
 
@@ -78,14 +70,14 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 34px;
+            gap: 28px;
         }
 
         .gear-link {
-            color: #fff;
+            color: #334155;
             text-decoration: none;
             font-size: 15px;
-            font-weight: 800;
+            font-weight: 600;
             white-space: nowrap;
             cursor: pointer;
             transition: 0.2s;
@@ -96,11 +88,11 @@
         }
 
         .gear-actions {
-            min-width: 390px;
+            min-width: 380px;
             display: flex;
             align-items: center;
             justify-content: flex-end;
-            gap: 18px;
+            gap: 16px;
         }
 
         .gear-search-inline {
@@ -108,13 +100,22 @@
             align-items: center;
             gap: 8px;
             width: 270px;
-            border-left: 2px solid #1f5eff;
-            padding-left: 14px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 999px;
+            padding: 7px 16px;
+            transition: all 0.2s;
+        }
+
+        .gear-search-inline:focus-within {
+            border-color: var(--primary);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(255, 65, 108, 0.12);
         }
 
         .gear-search-inline span {
-            color: #1f5eff;
-            font-size: 20px;
+            color: #94a3b8;
+            font-size: 16px;
         }
 
         .gear-search-inline input {
@@ -122,21 +123,23 @@
             border: none;
             outline: none;
             background: transparent;
-            color: #fff;
+            color: #0f172a;
+            font-family: 'Be Vietnam Pro', sans-serif;
             font-size: 14px;
         }
 
         .gear-search-inline input::placeholder {
-            color: #888;
+            color: #94a3b8;
         }
 
         .gear-search-btn {
             background: transparent;
             border: none;
-            color: #1f5eff;
-            font-size: 18px;
+            color: #64748b;
+            font-size: 15px;
             cursor: pointer;
-            padding: 4px;
+            padding: 2px;
+            transition: color 0.2s;
         }
 
         .gear-search-btn:hover {
@@ -144,37 +147,56 @@
         }
 
         .gear-icon {
-            color: #fff;
+            color: #334155;
             font-size: 21px;
             cursor: pointer;
             transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
         }
 
         .gear-icon:hover {
             color: var(--primary);
+            border-color: #fecdd3;
+            background: #fff1f2;
         }
 
         .gear-cart {
             display: flex;
             align-items: center;
-            gap: 5px;
-            color: #fff;
-            font-weight: 800;
+            gap: 6px;
+            color: #0f172a;
+            font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
             transition: 0.2s;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 14px;
         }
 
         .gear-cart:hover {
+            border-color: #fecdd3;
+            background: #fff1f2;
             color: var(--primary);
         }
 
         .gear-logout {
             color: var(--primary) !important;
-            border: 1px solid var(--primary);
-            padding: 8px 16px;
+            border: 1.5px solid var(--primary);
+            padding: 8px 18px;
             border-radius: 22px;
-            font-weight: 900;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.2s;
         }
 
         .gear-logout:hover {
@@ -183,40 +205,42 @@
         }
 
         .gear-footer {
-            background: #111;
-            border-top: 1px solid #222;
-            color: #fff;
-            margin-top: 90px;
-            font-family: Arial, sans-serif;
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            color: #334155;
+            margin-top: 80px;
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
         .gear-footer-container {
-            max-width: 1180px;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 45px 28px;
+            padding: 50px 30px;
             display: grid;
             grid-template-columns: 2fr 1fr 1fr;
-            gap: 36px;
+            gap: 40px;
         }
 
         .gear-footer-logo {
             color: var(--primary);
-            font-size: 28px;
+            font-size: 26px;
             font-weight: 900;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             margin-bottom: 14px;
         }
 
         .gear-footer-col h3 {
             font-size: 16px;
+            font-weight: 700;
             margin-bottom: 16px;
             padding-left: 10px;
             border-left: 4px solid var(--primary);
             text-transform: uppercase;
+            color: #0f172a;
         }
 
         .gear-footer-col p {
-            color: var(--text-muted);
+            color: #64748b;
             line-height: 1.7;
             font-size: 14px;
             margin: 8px 0;
@@ -224,7 +248,7 @@
 
         .gear-footer-col a {
             display: block;
-            color: var(--text-muted);
+            color: #64748b;
             text-decoration: none;
             margin-bottom: 10px;
             font-size: 14px;
@@ -243,38 +267,40 @@
         }
 
         .gear-footer-socials span {
-            width: 35px;
-            height: 35px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
-            background: #1b1b1b;
-            border: 1px solid #333;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             transition: 0.2s;
+            color: #334155;
         }
 
         .gear-footer-socials span:hover {
             background: var(--primary);
             border-color: var(--primary);
+            color: #ffffff;
         }
 
         .gear-footer-bottom {
             text-align: center;
-            padding: 16px;
-            color: #aaa;
+            padding: 18px;
+            color: #64748b;
             font-size: 13px;
-            background: #0b0b0b;
-            border-top: 1px solid #222;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
         }
 
         @media (max-width: 1150px) {
             .gear-navbar {
                 height: auto;
-                padding: 22px 24px;
+                padding: 18px 24px;
                 flex-direction: column;
-                gap: 22px;
+                gap: 18px;
             }
 
             .gear-header-brand,
@@ -285,7 +311,7 @@
 
             .gear-menu {
                 flex-wrap: wrap;
-                gap: 22px;
+                gap: 20px;
             }
 
             .gear-actions {
@@ -315,7 +341,7 @@
             }
 
             .gear-logo-text {
-                font-size: 23px;
+                font-size: 22px;
             }
         }
     </style>

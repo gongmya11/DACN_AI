@@ -7,10 +7,12 @@
     <script th:src="@{/js/api-client.js}" src="/js/api-client.js"></script>
 
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap');
+
         .detail-page {
             max-width: 1200px;
-            margin: 55px auto;
-            padding: 0 20px;
+            margin: 45px auto;
+            padding: 0 24px;
         }
 
         .breadcrumb {
@@ -25,22 +27,23 @@
         }
 
         .breadcrumb a:hover {
-            color: #ff416c;
+            color: var(--primary);
         }
 
         .detail-box {
             display: grid;
             grid-template-columns: 48% 52%;
-            gap: 32px;
-            background: var(--card-bg);
-            padding: 36px;
-            border-radius: 22px;
-            border: 1px solid #333;
+            gap: 36px;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
         }
 
         .detail-image-wrap {
-            background: #090d14;
-            border: 1px solid #333;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
             border-radius: 18px;
             padding: 26px;
             min-height: 430px;
@@ -57,40 +60,44 @@
         }
 
         .detail-info h1 {
-            font-size: 34px;
-            line-height: 1.3;
+            font-size: 30px;
+            line-height: 1.35;
             margin: 0 0 12px;
-            color: white;
+            color: #0f172a;
+            font-weight: 800;
         }
 
         .product-meta {
             color: var(--text-muted);
             margin-bottom: 20px;
+            font-size: 14px;
         }
 
         .status {
-            color: #2ecc71;
-            font-weight: 900;
+            color: #10b981;
+            font-weight: 700;
             margin-bottom: 18px;
+            font-size: 14px;
         }
 
         .price-box {
-            background: #090d14;
-            border: 1px dashed #333;
+            background: #fff1f2;
+            border: 1px dashed #fecdd3;
             border-radius: 16px;
-            padding: 22px;
+            padding: 22px 26px;
             margin: 22px 0;
         }
 
         .price-label {
-            color: var(--text-muted);
+            color: #64748b;
             margin-bottom: 8px;
+            font-size: 13px;
         }
 
         .detail-price {
-            color: #ff416c;
-            font-size: 42px;
-            font-weight: 900;
+            color: var(--primary);
+            font-size: 38px;
+            font-weight: 800;
             margin: 0;
         }
 
@@ -98,43 +105,45 @@
             list-style: none;
             padding: 0;
             margin: 20px 0;
-            color: #dbe4ff;
+            color: #334155;
+            font-size: 14px;
         }
 
         .policy-list li {
             padding: 10px 0;
-            border-bottom: 1px solid #333;
+            border-bottom: 1px solid #f1f5f9;
         }
 
         .buy-row {
             display: flex;
             gap: 14px;
             align-items: center;
-            margin-top: 24px;
+            margin-top: 26px;
             flex-wrap: wrap;
         }
 
         .qty-box {
             display: flex;
             align-items: center;
-            border: 1px solid #333;
+            border: 1px solid #cbd5e1;
             border-radius: 12px;
             overflow: hidden;
-            background: #090d14;
+            background: #ffffff;
         }
 
         .qty-box button {
             width: 42px;
             height: 46px;
             border: none;
-            background: #202638;
-            color: white;
-            font-size: 20px;
+            background: #f1f5f9;
+            color: #0f172a;
+            font-size: 18px;
             cursor: pointer;
+            transition: 0.2s;
         }
 
         .qty-box button:hover {
-            background: #2f3a55;
+            background: #e2e8f0;
         }
 
         .qty-box input {
@@ -143,70 +152,86 @@
             text-align: center;
             border: none;
             background: transparent;
-            color: white;
-            font-weight: 900;
+            color: #0f172a;
+            font-weight: 700;
+            font-family: 'Be Vietnam Pro', sans-serif;
             outline: none;
+            font-size: 15px;
         }
 
         .btn-add {
-            background: #3b82f6;
+            background: #2563eb;
             color: white;
             border: none;
-            padding: 15px 24px;
-            border-radius: 13px;
-            font-weight: 900;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-family: 'Be Vietnam Pro', sans-serif;
             cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+            font-size: 14px;
         }
 
         .btn-buy {
-            background: #ff416c;
+            background: var(--primary);
             color: white;
             border: none;
-            padding: 15px 24px;
-            border-radius: 13px;
-            font-weight: 900;
+            padding: 14px 26px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-family: 'Be Vietnam Pro', sans-serif;
             cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 8px rgba(255, 65, 108, 0.25);
+            font-size: 14px;
         }
 
         .btn-add:hover,
         .btn-buy:hover {
             filter: brightness(1.08);
+            transform: translateY(-1px);
         }
 
         .desc-box {
             margin-top: 28px;
-            background: var(--card-bg);
-            border: 1px solid #333;
-            border-radius: 22px;
-            padding: 30px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            padding: 36px;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
         }
 
         .desc-box h2 {
             margin-top: 0;
-            color: #ff416c;
-            border-left: 5px solid #ff416c;
+            color: #0f172a;
+            font-weight: 800;
+            border-left: 5px solid var(--primary);
             padding-left: 12px;
+            font-size: 20px;
         }
 
         .desc-content {
-            color: #dbe4ff;
+            color: #334155;
             line-height: 1.8;
             white-space: pre-wrap;
+            font-size: 15px;
         }
 
         .detail-toast {
             position: fixed;
-            top: 115px;
+            top: 100px;
             right: 25px;
-            background: #161b27;
-            border: 1px solid #30384d;
-            border-left: 5px solid #ff416c;
-            color: #fff;
-            padding: 14px 18px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--primary);
+            color: #0f172a;
+            padding: 14px 20px;
             border-radius: 12px;
             z-index: 9999;
             max-width: 380px;
-            font-weight: 800;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
             display: none;
         }
 

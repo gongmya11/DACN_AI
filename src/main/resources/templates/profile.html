@@ -4,14 +4,18 @@
     <meta charset="UTF-8">
     <title>Thông tin cá nhân - GearShop</title>
 
+    <link rel="stylesheet" th:href="@{/style.css}">
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap');
+
         :root {
             --primary: #ff416c;
-            --dark-bg: #0d0f14;
-            --card-bg: #171923;
-            --text-muted: #9ca3af;
+            --primary-hover: #e0325b;
+            --dark-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-muted: #64748b;
             --danger: #ef4444;
-            --success: #22c55e;
+            --success: #10b981;
         }
 
         * {
@@ -20,13 +24,13 @@
 
         body {
             margin: 0;
-            background: var(--dark-bg);
-            color: white;
-            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
         .profile-container {
-            max-width: 1180px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 42px 24px 70px;
             min-height: 560px;
@@ -34,11 +38,12 @@
 
         .page-title {
             font-size: 28px;
-            font-weight: 900;
+            font-weight: 800;
             margin-bottom: 28px;
             border-left: 5px solid var(--primary);
-            padding-left: 12px;
+            padding-left: 14px;
             text-transform: uppercase;
+            color: #0f172a;
         }
 
         .profile-layout {
@@ -51,10 +56,11 @@
         .profile-card,
         .profile-info,
         .profile-actions {
-            background: var(--card-bg);
-            border: 1px solid #2b2f3a;
-            border-radius: 18px;
-            padding: 26px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
         }
 
         .avatar-box {
@@ -71,13 +77,16 @@
             align-items: center;
             justify-content: center;
             font-size: 54px;
-            border: 4px solid #252936;
+            border: 4px solid #f1f5f9;
+            box-shadow: 0 4px 14px rgba(255, 65, 108, 0.2);
+            color: white;
         }
 
         .profile-name {
-            font-size: 24px;
-            font-weight: 900;
+            font-size: 22px;
+            font-weight: 800;
             margin-bottom: 8px;
+            color: #0f172a;
         }
 
         .profile-note {
@@ -88,15 +97,20 @@
         }
 
         .info-title {
-            color: var(--primary);
+            color: #0f172a;
             margin-top: 0;
-            font-size: 22px;
+            font-size: 20px;
+            font-weight: 800;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 12px;
+            margin-bottom: 18px;
         }
 
         .message {
             margin-bottom: 18px;
-            font-weight: 800;
+            font-weight: 700;
             min-height: 22px;
+            font-size: 14px;
         }
 
         .message.success {
@@ -114,23 +128,23 @@
         }
 
         .info-item {
-            background: #10131b;
-            border: 1px solid #2b2f3a;
-            border-radius: 12px;
-            padding: 16px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 16px 18px;
         }
 
         .info-label {
             color: var(--text-muted);
             font-size: 13px;
-            margin-bottom: 8px;
-            font-weight: 800;
+            margin-bottom: 6px;
+            font-weight: 700;
         }
 
         .info-value {
-            color: white;
-            font-size: 16px;
-            font-weight: 800;
+            color: #0f172a;
+            font-size: 15px;
+            font-weight: 700;
             word-break: break-word;
         }
 
@@ -138,15 +152,18 @@
             width: 100%;
             padding: 12px 14px;
             border-radius: 10px;
-            border: 1px solid #3a3f4b;
-            background: #0d0f14;
-            color: white;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
             outline: none;
-            font-size: 15px;
+            font-size: 14px;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            transition: all 0.2s;
         }
 
         .info-input:focus {
             border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 65, 108, 0.12);
         }
 
         .profile-actions {
@@ -162,37 +179,45 @@
 
         .btn {
             border: none;
-            padding: 12px 18px;
+            padding: 12px 20px;
             border-radius: 10px;
-            font-weight: 900;
+            font-weight: 700;
+            font-family: 'Be Vietnam Pro', sans-serif;
             cursor: pointer;
             transition: 0.2s;
+            font-size: 14px;
         }
 
         .btn-primary {
             background: var(--primary);
             color: white;
+            box-shadow: 0 2px 8px rgba(255, 65, 108, 0.25);
         }
 
         .btn-secondary {
-            background: #252936;
-            color: white;
-            border: 1px solid #3a3f4b;
+            background: #f8fafc;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-secondary:hover {
+            background: #f1f5f9;
+            color: #0f172a;
         }
 
         .btn-danger {
-            background: transparent;
-            color: var(--danger);
-            border: 1px solid var(--danger);
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
         }
 
         .btn-danger:hover {
-            background: var(--danger);
+            background: #ef4444;
             color: white;
+            border-color: #ef4444;
         }
 
         .btn:hover {
-            filter: brightness(1.08);
             transform: translateY(-1px);
         }
 
@@ -203,31 +228,34 @@
         }
 
         .action-btn {
-            border: 1px solid #333;
-            background: #10131b;
-            color: white;
-            padding: 18px;
-            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #0f172a;
+            padding: 20px;
+            border-radius: 16px;
             cursor: pointer;
-            transition: 0.2s;
+            transition: all 0.2s ease;
             text-align: left;
             min-height: 105px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
         }
 
         .action-btn:hover {
             border-color: var(--primary);
             transform: translateY(-3px);
-            box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
         }
 
         .action-icon {
-            font-size: 30px;
-            margin-bottom: 12px;
+            font-size: 28px;
+            margin-bottom: 10px;
         }
 
         .action-title {
-            font-weight: 900;
-            margin-bottom: 6px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            font-size: 15px;
+            color: #0f172a;
         }
 
         .action-desc {
@@ -237,12 +265,12 @@
         }
 
         .logout-btn {
-            border-color: var(--danger);
+            border-color: #fee2e2;
         }
 
         .logout-btn:hover {
-            background: var(--danger);
-            border-color: var(--danger);
+            background: #fee2e2;
+            border-color: #fca5a5;
         }
 
         @media (max-width: 900px) {

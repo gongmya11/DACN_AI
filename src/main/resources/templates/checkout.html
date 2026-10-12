@@ -4,15 +4,19 @@
     <meta charset="UTF-8">
     <title>Thanh toán - GearShop</title>
 
+    <link rel="stylesheet" th:href="@{/style.css}">
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap');
+
         :root {
             --primary: #ff416c;
-            --dark-bg: #0d0f14;
-            --card-bg: #171923;
-            --box-bg: #10131b;
-            --muted: #9ca3af;
-            --border: #2b2f3a;
-            --success: #22c55e;
+            --primary-hover: #e0325b;
+            --dark-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --box-bg: #f1f5f9;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
             --danger: #ef4444;
             --warning: #f59e0b;
         }
@@ -23,13 +27,13 @@
 
         body {
             margin: 0;
-            background: var(--dark-bg);
-            color: white;
-            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
         .checkout-page {
-            max-width: 1180px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 42px 24px 80px;
             min-height: 620px;
@@ -37,11 +41,12 @@
 
         .page-title {
             font-size: 28px;
-            font-weight: 900;
+            font-weight: 800;
             text-transform: uppercase;
             border-left: 5px solid var(--primary);
             padding-left: 14px;
             margin-bottom: 28px;
+            color: #0f172a;
         }
 
         .checkout-grid {
@@ -52,16 +57,20 @@
         }
 
         .checkout-card {
-            background: var(--card-bg);
+            background: #ffffff;
             border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 28px;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
         }
 
         .checkout-card h2 {
             margin: 0 0 22px;
-            color: var(--primary);
-            font-size: 22px;
+            color: #0f172a;
+            font-size: 20px;
+            font-weight: 800;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 14px;
         }
 
         .form-group {
@@ -71,8 +80,8 @@
         .form-group label {
             display: block;
             margin-bottom: 8px;
-            color: #d1d5db;
-            font-weight: 800;
+            color: #334155;
+            font-weight: 700;
             font-size: 14px;
         }
 
@@ -80,24 +89,27 @@
         .form-group textarea,
         .form-group select {
             width: 100%;
-            padding: 14px 15px;
+            padding: 13px 16px;
             border-radius: 12px;
-            border: 1px solid #3a3f4b;
-            background: #0d0f14;
-            color: white;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a;
             outline: none;
-            font-size: 15px;
+            font-size: 14px;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            transition: all 0.2s;
         }
 
         .form-group textarea {
             min-height: 105px;
             resize: vertical;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
         .form-group input:focus,
         .form-group textarea:focus,
         .form-group select:focus {
+            background: #ffffff;
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(255, 65, 108, 0.12);
         }
@@ -105,7 +117,7 @@
         .qr-box {
             display: none;
             margin-top: 18px;
-            background: var(--box-bg);
+            background: #f8fafc;
             border: 1px solid var(--border);
             border-radius: 16px;
             padding: 22px;
@@ -119,7 +131,8 @@
         .qr-box h3 {
             margin: 0 0 16px;
             color: var(--primary);
-            font-size: 20px;
+            font-size: 18px;
+            font-weight: 800;
         }
 
         .qr-img {
@@ -127,18 +140,30 @@
             max-width: 100%;
             border-radius: 18px;
             background: white;
+            border: 1px solid #e2e8f0;
             padding: 10px;
             margin-bottom: 16px;
         }
 
         .bank-info {
-            color: #d1d5db;
+            color: #334155;
             line-height: 1.8;
             font-size: 14px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .bank-info p {
+            margin: 6px 0;
+            color: #475569;
         }
 
         .bank-info b {
-            color: white;
+            color: #0f172a;
         }
 
         .order-items {
@@ -154,7 +179,7 @@
             gap: 14px;
             align-items: center;
             padding-bottom: 14px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid #f1f5f9;
         }
 
         .order-img {
@@ -162,32 +187,36 @@
             height: 64px;
             object-fit: cover;
             border-radius: 12px;
-            border: 1px solid #333;
-            background: #0d0f14;
+            border: 1px solid var(--border);
+            background: #f1f5f9;
         }
 
         .order-name {
-            font-weight: 900;
-            margin-bottom: 6px;
+            font-weight: 700;
+            margin-bottom: 4px;
             line-height: 1.35;
+            color: #0f172a;
+            font-size: 14px;
         }
 
         .order-meta {
             color: var(--muted);
             font-size: 13px;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
         }
 
         .order-price {
             color: var(--primary);
-            font-weight: 900;
+            font-weight: 800;
+            font-size: 14px;
         }
 
         .summary-row {
             display: flex;
             justify-content: space-between;
-            color: #d1d5db;
-            margin: 14px 0;
+            color: #64748b;
+            margin: 12px 0;
+            font-size: 14px;
         }
 
         .summary-total {
@@ -196,8 +225,9 @@
             border-top: 1px solid var(--border);
             padding-top: 18px;
             margin-top: 18px;
-            font-size: 21px;
-            font-weight: 900;
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
         }
 
         .summary-total span:last-child {
@@ -208,8 +238,9 @@
             width: 100%;
             border: none;
             border-radius: 12px;
-            padding: 15px;
-            font-weight: 900;
+            padding: 14px;
+            font-weight: 700;
+            font-family: 'Be Vietnam Pro', sans-serif;
             cursor: pointer;
             transition: 0.2s;
             font-size: 15px;
@@ -224,18 +255,20 @@
             background: var(--primary);
             color: white;
             margin-top: 22px;
+            box-shadow: 0 2px 8px rgba(255, 65, 108, 0.25);
         }
 
         .btn-secondary {
-            background: transparent;
-            border: 1px solid #444;
-            color: white;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            color: #334155;
             margin-top: 12px;
         }
 
         .btn-secondary:hover {
-            border-color: var(--primary);
-            color: var(--primary);
+            background: #f1f5f9;
+            color: #0f172a;
+            border-color: #94a3b8;
         }
 
         .btn:disabled {
@@ -245,8 +278,8 @@
         }
 
         .empty-box {
-            background: var(--box-bg);
-            border: 1px dashed #444;
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
             border-radius: 16px;
             padding: 34px;
             text-align: center;
@@ -261,273 +294,149 @@
             z-index: 9999;
             min-width: 300px;
             max-width: 430px;
-            background: #111827;
-            border: 1px solid #374151;
-            border-left: 5px solid var(--primary);
-            color: white;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--primary);
+            color: #0f172a;
             padding: 15px 18px;
             border-radius: 12px;
-            box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
             display: none;
             line-height: 1.5;
-            font-weight: 700;
+            font-weight: 600;
         }
 
         .toast.show {
             display: block;
         }
 
-        .toast.success {
-            border-left-color: var(--success);
-        }
-
-        .toast.error {
-            border-left-color: var(--danger);
-        }
-
-        .toast.warning {
-            border-left-color: var(--warning);
-        }
+        .toast.success { border-left-color: var(--success); }
+        .toast.error { border-left-color: var(--danger); }
+        .toast.warning { border-left-color: var(--warning); }
 
         @media (max-width: 900px) {
             .checkout-grid {
                 grid-template-columns: 1fr;
             }
         }
+
         .bank-modal-layer {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.75);
-    z-index: 9998;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 99999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
 
-.bank-modal-layer.show {
-    display: flex;
-}
+        .bank-modal-layer.show {
+            display: flex;
+        }
 
-.bank-modal-box {
-    width: 100%;
-    max-width: 460px;
-    max-height: 92vh;
-    overflow-y: auto;
-    background: #171923;
-    border: 1px solid #2b2f3a;
-    border-radius: 20px;
-    padding: 26px;
-    position: relative;
-    text-align: center;
-    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
-}
+        .bank-modal-box {
+            width: 100%;
+            max-width: 460px;
+            max-height: 92vh;
+            overflow-y: auto;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 28px;
+            position: relative;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
 
-.bank-close-btn {
-    position: absolute;
-    top: 12px;
-    right: 14px;
-    width: 34px;
-    height: 34px;
-    border: none;
-    border-radius: 50%;
-    background: #252936;
-    color: white;
-    font-size: 22px;
-    cursor: pointer;
-}
+        .bank-close-btn {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 50%;
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
 
-.bank-modal-box h2 {
-    color: #ff416c;
-    margin: 10px 0 12px;
-}
+        .bank-close-btn:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
 
-.bank-note {
-    color: #cbd5e1;
-    line-height: 1.6;
-    font-size: 14px;
-    margin-bottom: 16px;
-}
+        .bank-modal-box h2 {
+            color: var(--primary);
+            margin: 10px 0 12px;
+            font-size: 22px;
+            font-weight: 800;
+        }
 
-.bank-qr-img {
-    width: 310px;
-    max-width: 100%;
-    background: white;
-    padding: 10px;
-    border-radius: 18px;
-    margin-bottom: 16px;
-}
+        .bank-note {
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
 
-.bank-error {
-    background: #10131b;
-    border: 1px dashed #555;
-    color: #cbd5e1;
-    padding: 18px;
-    border-radius: 14px;
-    line-height: 1.6;
-    margin-bottom: 16px;
-}
+        .bank-qr-img {
+            width: 310px;
+            max-width: 100%;
+            background: white;
+            padding: 10px;
+            border-radius: 18px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 16px;
+        }
 
-.bank-info {
-    text-align: left;
-    background: #10131b;
-    border: 1px solid #2b2f3a;
-    border-radius: 14px;
-    padding: 16px;
-    margin-bottom: 18px;
-}
+        .bank-error {
+            background: #fff1f2;
+            border: 1px dashed #fecdd3;
+            color: #e11d48;
+            padding: 18px;
+            border-radius: 14px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
 
-.bank-info p {
-    margin: 8px 0;
-    color: #cbd5e1;
-}
+        .bank-paid-btn {
+            width: 100%;
+            border: none;
+            background: var(--primary);
+            color: white;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            cursor: pointer;
+            margin-bottom: 10px;
+            font-size: 15px;
+            box-shadow: 0 2px 8px rgba(255, 65, 108, 0.25);
+        }
 
-.bank-info b {
-    color: white;
-}
+        .bank-cancel-btn {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            padding: 13px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+        }
 
-.bank-paid-btn {
-    width: 100%;
-    border: none;
-    background: #ff416c;
-    color: white;
-    padding: 14px;
-    border-radius: 12px;
-    font-weight: 900;
-    cursor: pointer;
-    margin-bottom: 10px;
-}
-
-.bank-cancel-btn {
-    width: 100%;
-    border: 1px solid #444;
-    background: transparent;
-    color: white;
-    padding: 13px;
-    border-radius: 12px;
-    font-weight: 900;
-    cursor: pointer;
-}
-
-.bank-paid-btn:hover,
-.bank-cancel-btn:hover,
-.bank-close-btn:hover {
-    filter: brightness(1.08);
-}
-.bank-modal-layer {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.75);
-    z-index: 99999;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-.bank-modal-layer.show {
-    display: flex;
-}
-
-.bank-modal-box {
-    width: 100%;
-    max-width: 460px;
-    max-height: 92vh;
-    overflow-y: auto;
-    background: #171923;
-    border: 1px solid #2b2f3a;
-    border-radius: 20px;
-    padding: 26px;
-    position: relative;
-    text-align: center;
-    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
-}
-
-.bank-close-btn {
-    position: absolute;
-    top: 12px;
-    right: 14px;
-    width: 34px;
-    height: 34px;
-    border: none;
-    border-radius: 50%;
-    background: #252936;
-    color: white;
-    font-size: 22px;
-    cursor: pointer;
-}
-
-.bank-modal-box h2 {
-    color: #ff416c;
-    margin: 10px 0 12px;
-}
-
-.bank-note {
-    color: #cbd5e1;
-    line-height: 1.6;
-    font-size: 14px;
-    margin-bottom: 16px;
-}
-
-.bank-qr-img {
-    width: 310px;
-    max-width: 100%;
-    background: white;
-    padding: 10px;
-    border-radius: 18px;
-    margin-bottom: 16px;
-}
-
-.bank-error {
-    background: #10131b;
-    border: 1px dashed #555;
-    color: #cbd5e1;
-    padding: 18px;
-    border-radius: 14px;
-    line-height: 1.6;
-    margin-bottom: 16px;
-}
-
-.bank-info {
-    text-align: left;
-    background: #10131b;
-    border: 1px solid #2b2f3a;
-    border-radius: 14px;
-    padding: 16px;
-    margin-bottom: 18px;
-}
-
-.bank-info p {
-    margin: 8px 0;
-    color: #cbd5e1;
-}
-
-.bank-info b {
-    color: white;
-}
-
-.bank-paid-btn {
-    width: 100%;
-    border: none;
-    background: #ff416c;
-    color: white;
-    padding: 14px;
-    border-radius: 12px;
-    font-weight: 900;
-    cursor: pointer;
-    margin-bottom: 10px;
-}
-
-.bank-cancel-btn {
-    width: 100%;
-    border: 1px solid #444;
-    background: transparent;
-    color: white;
-    padding: 13px;
-    border-radius: 12px;
-    font-weight: 900;
-    cursor: pointer;
-}
+        .bank-cancel-btn:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
     </style>
 </head>
 

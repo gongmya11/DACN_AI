@@ -4,13 +4,17 @@
     <meta charset="UTF-8">
     <title>Sản phẩm - GearShop</title>
 
+    <link rel="stylesheet" th:href="@{/style.css}">
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap');
+
         :root {
             --primary: #ff416c;
-            --dark-bg: #0d0f14;
-            --card-bg: #171923;
-            --border: #2b2f3a;
-            --text-muted: #9ca3af;
+            --primary-hover: #e0325b;
+            --dark-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text-muted: #64748b;
         }
 
         * {
@@ -19,13 +23,13 @@
 
         body {
             margin: 0;
-            background: var(--dark-bg);
-            color: white;
-            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
         .shop-page {
-            max-width: 1180px;
+            max-width: 1200px;
             min-height: 650px;
             margin: 0 auto;
             padding: 42px 24px 80px;
@@ -33,11 +37,12 @@
 
         .shop-title {
             font-size: 28px;
-            font-weight: 900;
+            font-weight: 800;
             text-transform: uppercase;
             border-left: 5px solid var(--primary);
             padding-left: 14px;
             margin-bottom: 8px;
+            color: #0f172a;
         }
 
         .shop-subtitle {
@@ -53,49 +58,66 @@
 
         .filter-box input {
             flex: 1;
-            padding: 14px 16px;
+            padding: 13px 18px;
             border-radius: 12px;
-            border: 1px solid #3a3f4b;
-            background: #10131b;
-            color: white;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
             outline: none;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .filter-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 65, 108, 0.12);
         }
 
         .filter-box button {
             border: none;
             border-radius: 12px;
-            padding: 0 22px;
+            padding: 0 24px;
             background: var(--primary);
             color: white;
-            font-weight: 900;
+            font-weight: 700;
+            font-family: 'Be Vietnam Pro', sans-serif;
             cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(255, 65, 108, 0.25);
+        }
+
+        .filter-box button:hover {
+            background: var(--primary-hover);
         }
 
         .product-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-            gap: 22px;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 24px;
         }
 
         .product-card {
-            background: var(--card-bg);
+            background: #ffffff;
             border: 1px solid var(--border);
             border-radius: 16px;
             overflow: hidden;
-            transition: 0.2s;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: all 0.25s ease;
         }
 
         .product-card:hover {
             transform: translateY(-4px);
-            border-color: var(--primary);
+            border-color: #cbd5e1;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
         }
 
         .product-img {
             width: 100%;
-            height: 190px;
+            height: 200px;
             object-fit: cover;
-            background: #0d0f14;
-            border-bottom: 1px solid var(--border);
+            background: #f1f5f9;
+            border-bottom: 1px solid #f1f5f9;
         }
 
         .product-body {
@@ -106,26 +128,28 @@
             color: var(--text-muted);
             font-size: 13px;
             margin-bottom: 8px;
+            font-weight: 500;
         }
 
         .product-name {
-            font-size: 18px;
-            font-weight: 900;
-            min-height: 46px;
-            line-height: 1.35;
-            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            min-height: 44px;
+            line-height: 1.4;
+            margin-bottom: 10px;
+            color: #0f172a;
         }
 
         .product-price {
             color: var(--primary);
-            font-size: 20px;
-            font-weight: 900;
+            font-size: 19px;
+            font-weight: 800;
             margin-bottom: 10px;
         }
 
         .product-stock {
-            color: #cbd5e1;
-            font-size: 14px;
+            color: #64748b;
+            font-size: 13px;
             margin-bottom: 16px;
         }
 
@@ -138,35 +162,45 @@
             flex: 1;
             border: none;
             border-radius: 10px;
-            padding: 11px;
-            font-weight: 900;
+            padding: 10px;
+            font-weight: 700;
+            font-family: 'Be Vietnam Pro', sans-serif;
             cursor: pointer;
             transition: 0.2s;
+            font-size: 13px;
+            text-align: center;
         }
 
         .btn-detail {
             background: var(--primary);
             color: white;
+            box-shadow: 0 2px 8px rgba(255, 65, 108, 0.2);
         }
 
         .btn-cart {
-            background: transparent;
-            color: white;
-            border: 1px solid #444;
+            background: #f8fafc;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-cart:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
         }
 
         .btn:hover {
-            filter: brightness(1.08);
+            filter: brightness(1.05);
         }
 
         .empty-box {
-            background: var(--card-bg);
-            border: 1px dashed #444;
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
             border-radius: 16px;
             padding: 50px;
             text-align: center;
             color: var(--text-muted);
             grid-column: 1 / -1;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
         }
 
         .toast {
@@ -176,16 +210,16 @@
             z-index: 9999;
             min-width: 280px;
             max-width: 430px;
-            background: #111827;
-            border: 1px solid #374151;
-            border-left: 5px solid var(--primary);
-            color: white;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--primary);
+            color: #0f172a;
             padding: 15px 18px;
             border-radius: 12px;
-            box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
             display: none;
             line-height: 1.5;
-            font-weight: 700;
+            font-weight: 600;
         }
 
         .toast.show {
